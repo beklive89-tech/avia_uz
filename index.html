@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIR TRAVEL — Aviachiptalar Qidiruvi va Bron Qilish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" aria-label="AIR TRAVEL bosh sahifa">
+        <span class="brand-badge" aria-hidden="true">✈️</span>
+        <span class="brand-name">AIR <strong>TRAVEL</strong></span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Asosiy navigatsiya">
+        <a href="#search-section" class="nav-link active">Aviachiptalar</a>
+        <a href="#recommendations" class="nav-link">Mehmonxonalar</a>
+        <a href="#airlines" class="nav-link">Aviakompaniyalar</a>
+        <a href="#popular-routes" class="nav-link">Sayohatlar</a>
+        <a href="#tips" class="nav-link">Yordam</a>
+      </nav>
+
+      <div class="nav-controls">
+        <label class="sr-only" for="langSelect">Tilni tanlash</label>
+        <select id="langSelect" class="mini-select" aria-label="Tilni tanlash">
+          <option value="uz" selected>UZ</option>
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+        </select>
+
+        <label class="sr-only" for="currencySelect">Valyutani tanlash</label>
+        <select id="currencySelect" class="mini-select" aria-label="Valyutani tanlash">
+          <option value="UZS" selected>UZS</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+        </select>
+
+        <button type="button" class="btn-login" id="openAuthBtn">Kirish</button>
+
+        <button
+          type="button"
+          class="burger-btn"
+          id="burgerBtn"
+          aria-label="Mobil menyuni ochish"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Search Panel -->
+    <section class="hero-section" id="search-section">
+      <div class="container">
+        <div class="hero-header">
+          <span class="hero-pill">⚡ Tezkor narx taqqoslash • Demo reyslar bazasi (26 qatnov)</span>
+          <h1 class="hero-title">Keyingi sayohatingizni biz bilan boshlang!</h1>
+          <p class="hero-subtitle">
+            Yo‘nalish, sana va yo‘lovchilar sonini tanlang — eng qulay parvoz variantlarini bir joyda solishtiring.
+          </p>
+        </div>
+
+        <form class="search-panel" id="flightSearchForm" novalidate>
+          <!-- Trip Type Row -->
+          <div class="trip-type-bar">
+            <div class="segmented-group" role="group" aria-label="Safar turi">
+              <button type="button" class="seg-btn active" data-trip-type="roundtrip">Borib-kelish</button>
+              <button type="button" class="seg-btn" data-trip-type="oneway">Bir tomonga</button>
+            </div>
+            <span class="demo-notice">
+              Eslatma: Ko‘rsatilgan reys va narxlar namoyish (demo) maqsadida shakllantirilgan.
+            </span>
+          </div>
+
+          <!-- Main Search Grid -->
+          <div class="search-grid">
+            <!-- Origin Autocomplete -->
+            <div class="field-box autocomplete-box" id="originBox">
+              <label for="originInput">Qayerdan?</label>
+              <div class="input-row">
+                <span class="field-icon" aria-hidden="true">🛫</span>
+                <input
+                  type="text"
+                  id="originInput"
+                  placeholder="Shahar yoki aeroport (masalan: Toshkent)"
+                  autocomplete="off"
+                />
+              </div>
+              <small class="field-error" id="originError"></small>
+              <ul class="autocomplete-list hidden" id="originList" role="listbox"></ul>
+            </div>
+
+            <!-- Swap Cities Button -->
+            <button
+              type="button"
+              class="swap-btn"
+              id="swapCitiesBtn"
+              title="Shaharlar o‘rnini almashtirish"
+              aria-label="Shaharlar o‘rnini almashtirish"
+            >
+              ⇄
+            </button>
+
+            <!-- Destination Autocomplete -->
+            <div class="field-box autocomplete-box" id="destinationBox">
+              <label for="destinationInput">Qayerga?</label>
+              <div class="input-row">
+                <span class="field-icon" aria-hidden="true">🛬</span>
+                <input
+                  type="text"
+                  id="destinationInput"
+                  placeholder="Shahar yoki aeroport (masalan: Istanbul)"
+                  autocomplete="off"
+                />
+              </div>
+              <small class="field-error" id="destinationError"></small>
+              <ul class="autocomplete-list hidden" id="destinationList" role="listbox"></ul>
+            </div>
+
+            <!-- Departure Date -->
+            <div class="field-box">
+              <label for="departDate">Uchish sanasi</label>
+              <div class="input-row">
+                <span class="field-icon" aria-hidden="true">📅</span>
+                <input type="date" id="departDate" />
+              </div>
+              <small class="field-error" id="departError"></small>
+            </div>
+
+            <!-- Return Date -->
+            <div class="field-box" id="returnDateBox">
+              <label for="returnDate">Qaytish sanasi</label>
+              <div class="input-row">
+                <span class="field-icon" aria-hidden="true">📅</span>
+                <input type="date" id="returnDate" />
+              </div>
+              <small class="field-error" id="returnError"></small>
+            </div>
+
+            <!-- Passengers & Cabin Popover -->
+            <div class="field-box passengers-box" id="passengersBox">
+              <label for="passengersTriggerBtn">Yo‘lovchilar va klass</label>
+              <button type="button" class="passengers-trigger" id="passengersTriggerBtn" aria-expanded="false">
+                <span class="field-icon" aria-hidden="true">👥</span>
+                <span id="passengersSummaryText">1 yo‘lovchi, Ekonom</span>
+              </button>
+
+              <div class="passengers-popover hidden" id="passengersPopover">
+                <div class="pax-row">
+                  <div>
+                    <strong>Kattalar</strong>
+                    <small>12 yoshdan katta</small>
+                  </div>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" data-pax="adults" data-delta="-1">−</button>
+                    <span id="adultsCount">1</span>
+                    <button type="button" class="step-btn" data-pax="adults" data-delta="1">+</button>
+                  </div>
+                </div>
+
+                <div class="pax-row">
+                  <div>
+                    <strong>Bolalar</strong>
+                    <small>2–11 yosh</small>
+                  </div>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" data-pax="children" data-delta="-1">−</button>
+                    <span id="childrenCount">0</span>
+                    <button type="button" class="step-btn" data-pax="children" data-delta="1">+</button>
+                  </div>
+                </div>
+
+                <div class="pax-row">
+                  <div>
+                    <strong>Chaqaloqlar</strong>
+                    <small>2 yoshgacha (joyssiz)</small>
+                  </div>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" data-pax="infants" data-delta="-1">−</button>
+                    <span id="infantsCount">0</span>
+                    <button type="button" class="step-btn" data-pax="infants" data-delta="1">+</button>
+                  </div>
+                </div>
+
+                <div class="cabin-group">
+                  <label for="cabinSelect">Xizmat klassi</label>
+                  <select id="cabinSelect" class="cabin-select">
+                    <option value="Ekonom" selected>Ekonom</option>
+                    <option value="Biznes">Biznes</option>
+                    <option value="Birinchi klass">Birinchi klass</option>
+                  </select>
+                </div>
+
+                <button type="button" class="btn-apply-pax" id="applyPaxBtn">Tayyor</button>
+              </div>
+            </div>
+
+            <!-- Search CTA -->
+            <button type="submit" class="btn-search-cta" id="searchFlightsBtn">
+              <span>Chiptalarni qidirish</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Search Results Section -->
+    <section class="results-section" id="results-section">
+      <div class="container">
+        <div class="results-topbar">
+          <div>
+            <h2 class="section-heading" id="resultsHeading">Mavjud demo reyslar</h2>
+            <p class="results-sub" id="resultsMeta">26 ta reys topildi</p>
+          </div>
+
+          <div class="results-actions">
+            <button type="button" class="btn-mobile-filter" id="openMobileFiltersBtn">
+              <span>🎛️ Filtrlar</span>
+              <span class="filter-count-pill" id="activeFilterBadge">0</span>
+            </button>
+
+            <div class="sort-box">
+              <label for="sortSelect">Saralash:</label>
+              <select id="sortSelect" class="sort-select">
+                <option value="cheapest">Eng arzon</option>
+                <option value="fastest">Eng tez</option>
+                <option value="convenient">Eng qulay</option>
+                <option value="earliest">Eng erta uchish</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-layout">
+          <!-- Sidebar Filters (Desktop) -->
+          <aside class="filters-sidebar" id="filtersSidebar" aria-label="Qidiruv filtrlari">
+            <div class="filters-header">
+              <h3>Filtrlar</h3>
+              <button type="button" class="reset-link" id="resetFiltersBtn">Tozalash</button>
+            </div>
+
+            <!-- Price Filter -->
+            <div class="filter-group">
+              <div class="filter-label-row">
+                <label for="maxPriceRange">Maksimal narx (1 yo‘lovchi)</label>
+                <strong id="maxPriceLabel">3 500 000 so‘m</strong>
+              </div>
+              <input
+                type="range"
+                id="maxPriceRange"
+                min="450000"
+                max="4500000"
+                step="50000"
+                value="4500000"
+              />
+            </div>
+
+            <!-- Stops Filter -->
+            <div class="filter-group">
+              <span class="filter-title">Transferlar (to‘xtashlar)</span>
+              <label class="check-item">
+                <input type="checkbox" id="filterDirect" checked />
+                <span>To‘g‘ridan-to‘g‘ri reyslar</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="filterTransit" checked />
+                <span>Tranzit reyslar</span>
+              </label>
+            </div>
+
+            <!-- Airlines Filter -->
+            <div class="filter-group">
+              <span class="filter-title">Aviakompaniyalar</span>
+              <div class="checkbox-list" id="airlinesFilterList"></div>
+            </div>
+
+            <!-- Departure Time Filter -->
+            <div class="filter-group">
+              <span class="filter-title">Uchish vaqti</span>
+              <label class="check-item">
+                <input type="checkbox" class="time-filter" value="morning" checked />
+                <span>Tonggi (05:00 – 11:59)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="time-filter" value="afternoon" checked />
+                <span>Kunduzgi (12:00 – 17:59)</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="time-filter" value="evening" checked />
+                <span>Kechki / Tungi (18:00 – 04:59)</span>
+              </label>
+            </div>
+
+            <!-- Baggage & Carry-on -->
+            <div class="filter-group">
+              <span class="filter-title">Bagaj va qo‘l yuki</span>
+              <label class="check-item">
+                <input type="checkbox" id="filterCarryOn" />
+                <span>Qo‘l yuki majburiy mavjud</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="filterBaggage" />
+                <span>Ro‘yxatdan o‘tuvchi bagaj (20+ kg)</span>
+              </label>
+            </div>
+
+            <!-- Max Duration -->
+            <div class="filter-group">
+              <div class="filter-label-row">
+                <label for="maxDurationRange">Maksimal parvoz vaqti</label>
+                <strong id="maxDurationLabel">16 soat</strong>
+              </div>
+              <input
+                type="range"
+                id="maxDurationRange"
+                min="2"
+                max="18"
+                step="1"
+                value="18"
+              />
+            </div>
+
+            <button type="button" class="btn-apply-mobile-filters hidden" id="applyMobileFiltersBtn">
+              Natijalarni ko‘rsatish
+            </button>
+          </aside>
+
+          <!-- Flight Cards List -->
+          <div class="flights-column">
+            <div class="flights-list" id="flightsList"></div>
+
+            <div class="empty-flights hidden" id="emptyFlightsState">
+              <div class="empty-emoji" aria-hidden="true">🛫</div>
+              <h3>Tanlangan filtrlar bo‘yicha reys topilmadi</h3>
+              <p>Narx chegarasini oshiring, aviakompaniya yoki transfer parametrlarini kengaytiring.</p>
+              <button type="button" class="btn-primary-sm" id="emptyResetFiltersBtn">Filtrlarni tiklash</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Routes Section -->
+    <section class="section-block bg-soft" id="popular-routes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Mashhur yo‘nalishlar</span>
+            <h2 class="section-heading">Eng talabgir shaharlar</h2>
+          </div>
+          <p class="section-desc">Yo‘nalish kartasini bosing — qidiruv formasi avtomatik to‘ldiriladi.</p>
+        </div>
+
+        <div class="routes-grid" id="popularRoutesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Cheapest Flights & Airlines Section -->
+    <section class="section-block" id="airlines">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Eng arzon aviachiptalar</span>
+            <h2 class="section-heading">Haftaning maqbul demo takliflari</h2>
+          </div>
+        </div>
+
+        <div class="deals-grid" id="cheapestDealsGrid"></div>
+
+        <div class="airlines-strip">
+          <h3 class="sub-heading">Mashhur aviakompaniyalar</h3>
+          <div class="airlines-grid" id="airlinesShowcaseGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommendations & Travel Tips -->
+    <section class="section-block bg-soft" id="recommendations">
+      <div class="container">
+        <div class="two-col-grid" id="tips">
+          <div>
+            <span class="section-tag">Sayohat uchun tavsiyalar</span>
+            <h2 class="section-heading">Qayerga borishni rejalashtiryapsiz?</h2>
+            <div class="cards-stack">
+              <article class="info-card">
+                <span class="info-badge">Madaniyat &amp; Tarix</span>
+                <h3>Istanbul va Boku — qisqa dam olish safari</h3>
+                <p>3–5 kunlik shahar sayohatlari uchun qulay parvoz jadvali, boy gastronomiya va qulay logistika.</p>
+              </article>
+              <article class="info-card">
+                <span class="info-badge">Zamonaviy metropol</span>
+                <h3>Dubai va Seul — biznes va zamonaviy hordiq</h3>
+                <p>Xalqaro uchrashuvlar, texnologik markazlar va oilaviy sayohatlar uchun yuqori darajadagi xizmat.</p>
+              </article>
+            </div>
+          </div>
+
+          <div>
+            <span class="section-tag">Foydali maslahatlar</span>
+            <h2 class="section-heading">Arzonroq va xotirjam uchish sirlari</h2>
+            <div class="cards-stack">
+              <article class="info-card">
+                <span class="info-badge">Rejalashtirish</span>
+                <h3>Sanalarda moslashuvchanlik va erta bron</h3>
+                <p>Ish kunlaridagi uchishlar va oldindan rejalashtirish ko‘pincha byudjetni sezilarli tejaydi.</p>
+              </article>
+              <article class="info-card">
+                <span class="info-badge">Bagaj qoidalari</span>
+                <h3>Tarifdagi qo‘l yuki va bagaj farqini tekshiring</h3>
+                <p>Aeroportda ortiqcha to‘lovga duch kelmaslik uchun tarifdagi kg me’yorlarini oldindan solishtiring.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Reviews Section -->
+    <section class="section-block" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Foydalanuvchilar fikrlari</span>
+            <h2 class="section-heading">Sayohatchilarimiz tajribasi</h2>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 yulduz">★★★★★</div>
+            <p class="review-quote">
+              “Istanbul yo‘nalishidagi reyslarni narx va parvoz davomiyligi bo‘yicha tez solishtirdim. Filtrlar juda aniq ishlaydi.”
+            </p>
+            <div class="review-author">
+              <span class="author-avatar">DK</span>
+              <div>
+                <strong>Dilshod Karimov</strong>
+                <small>Toshkent – Istanbul yo‘lovchisi</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 yulduz">★★★★★</div>
+            <p class="review-quote">
+              “Telefonda ham qidiruv va filtr oynalari juda qulay. Yo‘lovchi ma’lumotlarini kiritish jarayoni sodda va tushunarli.”
+            </p>
+            <div class="review-author">
+              <span class="author-avatar">SA</span>
+              <div>
+                <strong>Sabina Aliyeva</strong>
+                <small>Toshkent – Dubai yo‘lovchisi</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 yulduz">★★★★★</div>
+            <p class="review-quote">
+              “Valyuta va klassni almashtirganda narxlar darhol qayta hisoblanadi. Interfeys zamonaviy va ko‘zni charchatmaydi.”
+            </p>
+            <div class="review-author">
+              <span class="author-avatar">MU</span>
+              <div>
+                <strong>Murodjon Usmonov</strong>
+                <small>Samarqand – Moskva yo‘lovchisi</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="#top" class="brand footer-brand">
+          <span class="brand-badge" aria-hidden="true">✈️</span>
+          <span class="brand-name">AIR <strong>TRAVEL</strong></span>
+        </a>
+        <p>
+          Aviachiptalarni qidirish, tariflarni taqqoslash va bron qilish jarayonini qulaylashtiruvchi zamonaviy platforma.
+        </p>
+        <div class="social-row" aria-label="Ijtimoiy tarmoqlar">
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platforma</h4>
+        <ul>
+          <li><a href="#recommendations">Biz haqimizda</a></li>
+          <li><a href="#tips">Yordam markazi</a></li>
+          <li><a href="#reviews">Aloqa</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Huquqiy ma’lumotlar</h4>
+        <ul>
+          <li><a href="#top" data-info-modal="privacy">Maxfiylik siyosati</a></li>
+          <li><a href="#top" data-info-modal="terms">Foydalanish shartlari</a></li>
+          <li><a href="#top" data-info-modal="demo">Demo ma’lumotlar sharti</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Qo‘llab-quvvatlash</h4>
+        <ul>
+          <li>✉️ support@airtravel-demo.uz</li>
+          <li>📞 +998 (71) 230-40-50</li>
+          <li>🕒 24/7 onlayn yordam</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="footerYear">2026</span> AIR TRAVEL. Barcha huquqlar himoyalangan.</span>
+        <span>Demo muhit • Haqiqiy API ulanmagan</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking & Flight Details Modal -->
+  <div class="modal-backdrop hidden" id="bookingModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close-btn" id="closeBookingModalBtn" aria-label="Oynani yopish">✕</button>
+      <div id="bookingModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Info / Auth Modal -->
+  <div class="modal-backdrop hidden" id="infoModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-dialog modal-sm">
+      <button type="button" class="modal-close-btn" id="closeInfoModalBtn" aria-label="Oynani yopish">✕</button>
+      <div id="infoModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
